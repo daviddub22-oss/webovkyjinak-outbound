@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webovkyjinak.cz/schemas/leads.schema.json",
+  "title": "OutboundLead",
+  "type": "object",
+  "properties": {
+    "leads": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/lead" }
+    }
+  },
+  "required": ["leads"],
+  "$defs": {
+    "lead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "segment", "name", "status", "created_at"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Krátký unikátní identifikátor (např. pnz-001)" },
+        "segment": {
+          "type": "string",
+          "enum": ["penzion", "kadernictvi", "autoservis", "jine"]
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "city": { "type": "string" },
+        "url": { "type": "string", "format": "uri", "description": "Stávající web nebo prázdný řetězec" },
+        "contact_email": { "type": "string" },
+        "contact_phone": { "type": "string" },
+        "contact_social": { "type": "string", "description": "URL FB/IG" },
+        "score": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "priority": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "score_notes": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "new",
+            "qualified",
+            "rejected",
+            "mock_ready",
+            "contacted",
+            "replied",
+            "no_reply",
+            "demo_live",
+            "call_booked",
+            "won",
+            "lost",
+            "opt_out",
+            "do_not_contact",
+            "closed_no_reply"
+          ]
+        },
+        "demo_url": { "type": "string", "format": "uri" },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]([a-z0-9-]{0,38}[a-z0-9])?$" },
+        "notes": { "type": "string" },
+        "contacted_at": { "type": "string", "format": "date" },
+        "created_at": { "type": "string", "format": "date" },
+        "updated_at": { "type": "string", "format": "date" }
+      }
+    }
+  }
+}

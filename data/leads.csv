@@ -1,0 +1,2 @@
+id,segment,name,city,url,contact_email,contact_phone,contact_social,score,priority,score_notes,status,demo_url,slug,notes,contacted_at,created_at,updated_at
+pnz-001,penzion,Penzion U příkladu,Poděbrady,https://example.invalid/stary-web,info@example.invalid,+420000000000,,15,B,"Mobil nečitelný, copyright 2016",qualified,https://demo-penzion.webovkyjinak.cz,penzion-pribeh-podebrady,Oslovit úhel přímých rezervací,,2026-12-12,2026-12-12

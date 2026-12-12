@@ -1,0 +1,24 @@
+{
+  "leads": [
+    {
+      "id": "pnz-001",
+      "segment": "penzion",
+      "name": "Penzion U příkladu",
+      "city": "Poděbrady",
+      "url": "https://example.invalid/stary-web",
+      "contact_email": "info@example.invalid",
+      "contact_phone": "+420000000000",
+      "contact_social": "",
+      "score": 15,
+      "priority": "B",
+      "score_notes": "Mobil nečitelný, copyright 2016, chybí ceník pokojů.",
+      "status": "qualified",
+      "demo_url": "https://demo-penzion.webovkyjinak.cz",
+      "slug": "penzion-pribeh-podebrady",
+      "notes": "Oslovit úhel přímých rezervací.",
+      "contacted_at": "",
+      "created_at": "2026-12-12",
+      "updated_at": "2026-12-12"
+    }
+  ]
+}
