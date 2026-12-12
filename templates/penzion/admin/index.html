@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administrace · Penzion U Lip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <p class="demo-banner">Demo administrace · heslo: <strong>penzion</strong> · data jen v prohlížeči</p>
+
+  <div id="login-view" class="login-wrap">
+    <form class="login-card" id="login-form">
+      <h1>Administrace rezervací</h1>
+      <p>Jednoduchý přehled pro majitele penzionu — potvrzení, zamítnutí a poznámky.</p>
+      <label class="field">Heslo
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn--primary" type="submit">Přihlásit</button>
+      <p class="hint" id="login-error" hidden>Nesprávné heslo.</p>
+      <p class="hint"><a href="../">← zpět na web</a></p>
+    </form>
+  </div>
+
+  <div id="app-view" class="app" hidden>
+    <header class="topbar">
+      <div>
+        <strong class="brand">Penzion U Lip</strong>
+        <span class="muted"> · rezervace</span>
+      </div>
+      <div class="topbar__actions">
+        <a class="btn btn--ghost btn--sm" href="../">Veřejný web</a>
+        <button class="btn btn--ghost btn--sm" id="logout-btn" type="button">Odhlásit</button>
+      </div>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="toolbar">
+      <label class="field field--inline">Stav
+        <select id="filter-status">
+          <option value="all">Vše</option>
+          <option value="pending">Čeká</option>
+          <option value="confirmed">Potvrzeno</option>
+          <option value="cancelled">Zrušeno</option>
+        </select>
+      </label>
+      <label class="field field--inline">Hledat
+        <input id="filter-q" type="search" placeholder="jméno, e-mail, ID…">
+      </label>
+      <button class="btn btn--ghost btn--sm" id="seed-btn" type="button">Doplnit ukázková data</button>
+      <button class="btn btn--ghost btn--sm" id="export-btn" type="button">Export CSV</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>Rezervace</h2>
+        <button class="btn btn--primary btn--sm" id="add-btn" type="button">+ Ruční rezervace</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Host</th>
+              <th>Pokoj</th>
+              <th>Termín</th>
+              <th>Hosté</th>
+              <th>Stav</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>Žádné rezervace pro filtr.</p>
+    </section>
+
+    <dialog id="edit-dialog">
+      <form method="dialog" id="edit-form" class="dialog-form">
+        <h3 id="dialog-title">Rezervace</h3>
+        <input type="hidden" name="id">
+        <div class="row">
+          <label class="field">Jméno<input name="name" required></label>
+          <label class="field">E-mail<input name="email" type="email" required></label>
+        </div>
+        <div class="row">
+          <label class="field">Telefon<input name="phone" type="tel"></label>
+          <label class="field">Hosté
+            <select name="guests">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">Příjezd<input name="checkIn" type="date" required></label>
+          <label class="field">Odjezd<input name="checkOut" type="date" required></label>
+        </div>
+        <label class="field">Pokoj
+          <select name="room">
+            <option value="lipovy">Lipový pokoj</option>
+            <option value="sadovy">Sadový apartmán</option>
+            <option value="podkrovi">Podkroví</option>
+          </select>
+        </label>
+        <label class="field">Stav
+          <select name="status">
+            <option value="pending">Čeká</option>
+            <option value="confirmed">Potvrzeno</option>
+            <option value="cancelled">Zrušeno</option>
+          </select>
+        </label>
+        <label class="field">Poznámka<textarea name="note" rows="3"></textarea></label>
+        <div class="dialog-actions">
+          <button class="btn btn--ghost" value="cancel" type="submit">Zavřít</button>
+          <button class="btn btn--primary" id="save-btn" value="save" type="submit">Uložit</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+
+  <script src="../booking.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

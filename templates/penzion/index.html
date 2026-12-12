@@ -4,117 +4,226 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Ukázková one-page prezentace penzionu — šablona Webovky jinak.">
-  <title>Penzion Pod Brdy · ukázka</title>
+  <meta name="description" content="Ukázka světlého webu penzionu s online rezervacemi a administrací — Webovky jinak.">
+  <title>Penzion U Lip · ukázka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <p class="demo-banner" role="note">
-    Ukázkový návrh · Webovky jinak · ilustrační obsah, není smluvní web provozovatele
+    Ukázkový návrh · Webovky jinak ·
+    <a href="admin/">otevřít administraci rezervací</a>
   </p>
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="logo" href="#top">Penzion Pod Brdy</a>
+      <a class="logo" href="#top">Penzion U Lip</a>
       <nav class="nav" aria-label="Hlavní">
         <a href="#pokoje">Pokoje</a>
-        <a href="#okoli">Okolí</a>
-        <a href="#kontakt">Kontakt</a>
+        <a href="#o-nas">O nás</a>
+        <a href="#vybaveni">Vybavení</a>
+        <a href="#rezervace">Rezervace</a>
       </nav>
-      <a class="btn btn--primary" href="#kontakt">Ověřit volné termíny</a>
+      <a class="btn btn--primary btn--sm" href="#rezervace">Rezervovat</a>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">Střední Čechy · rodinný penzion</p>
-        <h1>Klid, snídaně na terase a výhled do polí</h1>
+    <section class="hero" aria-label="Úvod">
+      <div class="hero__media" role="img" aria-label="Ilustrační fotografie penzionu v přírodě"></div>
+      <div class="hero__content">
+        <p class="eyebrow">Rodinný penzion · Střední Čechy</p>
+        <h1>Teplo domova uprostřed lipové aleje</h1>
         <p class="hero__lead">
-          Ilustrační šablona pro penziony: přímé rezervace, přehled pokojů a jasný kontakt na mobilu.
-          Texty a fotografie jsou placeholder.
+          Světlý web s přímou rezervací: host si vybere termín, vy potvrdíte v administraci.
+          Fotky a texty jsou ilustrační.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="tel:+420777000111">Zavolat</a>
-          <a class="btn btn--ghost" href="#pokoje">Prohlédnout pokoje</a>
+          <a class="btn btn--wood" href="#rezervace">Zkontrolovat volné termíny</a>
+          <a class="btn btn--ghost" href="#pokoje" style="border-color: rgba(255,253,249,.35); color:#fffdf9;">Prohlédnout pokoje</a>
         </div>
       </div>
-      <aside class="hero__card" aria-label="Rychlý přehled">
-        <div class="hero__photo">Placeholder foto exteriéru / pokoje</div>
-        <div class="hero__meta">
-          <div><strong>8</strong> lůžek</div>
-          <div><strong>4,9</strong> hodnocení</div>
-          <div><strong>8:00</strong> snídaně</div>
-        </div>
-      </aside>
     </section>
+
+    <div class="booking-strip">
+      <form class="booking-card" id="quick-book" aria-label="Rychlá rezervace">
+        <label class="field">Příjezd
+          <input type="date" name="checkIn" required>
+        </label>
+        <label class="field">Odjezd
+          <input type="date" name="checkOut" required>
+        </label>
+        <label class="field">Hosté
+          <select name="guests" required>
+            <option value="1">1 host</option>
+            <option value="2" selected>2 hosté</option>
+            <option value="3">3 hosté</option>
+            <option value="4">4 hosté</option>
+          </select>
+        </label>
+        <label class="field">Pokoj
+          <select name="room" required>
+            <option value="lipovy">Lipový pokoj</option>
+            <option value="sadovy">Sadový apartmán</option>
+            <option value="podkrovi">Podkroví</option>
+          </select>
+        </label>
+        <button class="btn btn--primary" type="submit">Pokračovat</button>
+      </form>
+    </div>
 
     <section class="section" id="pokoje">
       <div class="section__inner">
-        <h2>Pokoje</h2>
-        <p class="section__lead">Každý pokoj má vlastní popis, cenu a jasné pravidla. Host vidí vše bez scrollování desítek stránek.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>Dvojlůžkový s výhledem</h3>
-            <p>Manželská postel, vlastní koupelna, Wi‑Fi, rychlovarná konvice.</p>
-            <p class="card__price">od 1 890 Kč / noc</p>
+        <h2>Pokoje s výhledem do zahrady</h2>
+        <p class="section__lead">Každý pokoj má jasnou cenu, kapacitu a popis. Host ví, co rezervuje — vy to vidíte v administraci.</p>
+        <div class="rooms">
+          <article class="room">
+            <div class="room__photo" style="background-image:url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&amp;fit=crop&amp;w=900&amp;q=80')"></div>
+            <div class="room__body">
+              <h3>Lipový pokoj</h3>
+              <p>Manželská postel, vlastní koupelna, snídaně na terase.</p>
+              <div class="room__meta">
+                <span class="room__price">od 1 890 Kč / noc</span>
+                <a class="btn btn--ghost btn--sm" href="#rezervace" data-room="lipovy">Vybrat</a>
+              </div>
+            </div>
           </article>
-          <article class="card">
-            <h3>Rodinný apartmán</h3>
-            <p>Ložnice + obývák, ideální pro rodinu se dvěma dětmi.</p>
-            <p class="card__price">od 2 490 Kč / noc</p>
+          <article class="room">
+            <div class="room__photo" style="background-image:url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&amp;fit=crop&amp;w=900&amp;q=80')"></div>
+            <div class="room__body">
+              <h3>Sadový apartmán</h3>
+              <p>Ložnice + obývák, ideální pro rodinu se dvěma dětmi.</p>
+              <div class="room__meta">
+                <span class="room__price">od 2 490 Kč / noc</span>
+                <a class="btn btn--ghost btn--sm" href="#rezervace" data-room="sadovy">Vybrat</a>
+              </div>
+            </div>
           </article>
-          <article class="card">
-            <h3>Útulná garsonka</h3>
-            <p>Pro jednoho cestovatele nebo pár na víkend v přírodě.</p>
-            <p class="card__price">od 1 290 Kč / noc</p>
+          <article class="room">
+            <div class="room__photo" style="background-image:url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&amp;fit=crop&amp;w=900&amp;q=80')"></div>
+            <div class="room__body">
+              <h3>Podkroví</h3>
+              <p>Útulný pokoj pod trámy pro pár na víkend.</p>
+              <div class="room__meta">
+                <span class="room__price">od 1 490 Kč / noc</span>
+                <a class="btn btn--ghost btn--sm" href="#rezervace" data-room="podkrovi">Vybrat</a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="okoli">
-      <div class="section__inner split">
+    <section class="section" id="o-nas" style="padding-top:0">
+      <div class="section__inner about">
         <div>
-          <h2>Okolí & tipy</h2>
-          <p class="section__lead">Krátké tipy na výlety zvyšují důvěru a délku pobytu. Na reálném webu doplníte vaše oblíbené trasy.</p>
-        </div>
-        <ul class="list">
-          <li>15 minut na cyklostezku kolem rybníků</li>
-          <li>vlak do Prahy z nedaleké stanice</li>
-          <li>lokální minipivovar a farmářský trh o víkendu</li>
-          <li>parkoviště přímo u penzionu</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section contact" id="kontakt">
-      <div class="section__inner split">
-        <div>
-          <h2>Kontakt & rezervace</h2>
+          <h2>Místo, kam se lidé vracejí</h2>
           <p class="section__lead">
-            Na ukázce je formulář bez odeslání do provozovatele. V produkci napojíme e-mail nebo rezervační systém.
+            Domácí snídaně, klidná zahrada a krátké tipy na výlety. Web má působit jako vy — vřele, přehledně, bez chaotických bannerů.
           </p>
-          <p><strong>Telefon:</strong> <a href="tel:+420777000111">+420 777 000 111</a><br>
-             <strong>E-mail:</strong> <a href="mailto:ukazka@webovkyjinak.cz">ukazka@webovkyjinak.cz</a><br>
-             <strong>Adresa:</strong> Ukázková 1, 290 01 Poděbrady (fiktivní)</p>
+          <ul style="margin:0;padding-left:1.1rem;color:var(--mute)">
+            <li>15 minut na cyklostezku kolem rybníků</li>
+            <li>parkování přímo u domu</li>
+            <li>snídaně z lokálních surovin</li>
+            <li>přímé rezervace bez zbytečné provize</li>
+          </ul>
         </div>
-        <form class="contact-form" action="#" method="post" aria-label="Poptávka">
-          <label>Jméno
-            <input name="name" type="text" autocomplete="name" required>
-          </label>
-          <label>E-mail
-            <input name="email" type="email" autocomplete="email" required>
-          </label>
-          <label>Termín pobytu
-            <input name="dates" type="text" placeholder="např. 12.–14. 6.">
-          </label>
-          <label>Zpráva
-            <textarea name="message" placeholder="Počet osob, pokoj…"></textarea>
-          </label>
-          <button class="btn btn--primary" type="submit">Odeslat poptávku</button>
-          <p class="section__lead" style="margin:0;font-size:0.85rem;">Demo: tlačítko neodesílá data.</p>
-        </form>
+        <div class="about__photo" role="img" aria-label="Ilustrace zahrady a terasy"></div>
+      </div>
+    </section>
+
+    <section class="section" id="vybaveni" style="background:rgba(255,253,249,.55)">
+      <div class="section__inner">
+        <h2>Co je v ceně</h2>
+        <p class="section__lead">Krátký výčet buduje důvěru dřív, než host napíše.</p>
+        <div class="amenities">
+          <div class="amenity"><strong>Wi‑Fi</strong><span>Stabilní připojení v celém domě</span></div>
+          <div class="amenity"><strong>Snídaně</strong><span>Každý den 8:00–9:30</span></div>
+          <div class="amenity"><strong>Zahrada</strong><span>Posezení ve stínu lip</span></div>
+          <div class="amenity"><strong>Kolo</strong><span>Půjčení na požádání</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__inner">
+        <h2>Hosté o nás</h2>
+        <div class="testimonials">
+          <blockquote class="quote">
+            <p>„Rezervace přes web byla hotová za minutu. Přijeli jsme a vše sedělo.“</p>
+            <cite>Marie · Praha</cite>
+          </blockquote>
+          <blockquote class="quote">
+            <p>„Klidné místo, čisté pokoje a snídaně, na kterou se těšíte.“</p>
+            <cite>Tomáš · Brno</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rezervace">
+      <div class="section__inner">
+        <h2>Rezervace</h2>
+        <p class="section__lead">Poptávka se uloží do ukázkové administrace. V produkci pošleme e-mail majiteli a volitelně napojíme platební bránu.</p>
+        <div class="contact-grid">
+          <aside class="contact-panel">
+            <p><strong style="color:var(--ink)">Telefon</strong><br><a href="tel:+420777000111">+420 777 000 111</a></p>
+            <p><strong style="color:var(--ink)">E-mail</strong><br><a href="mailto:ukazka@webovkyjinak.cz">ukazka@webovkyjinak.cz</a></p>
+            <p><strong style="color:var(--ink)">Adresa</strong><br>Lipová 12, 290 01 Poděbrady<br><span style="font-size:.9rem">(fiktivní ukázka)</span></p>
+            <p style="margin-top:1.25rem">
+              <a class="btn btn--ghost" href="admin/">Administrace rezervací →</a>
+            </p>
+          </aside>
+
+          <div class="booking-form-wrap">
+            <form class="booking-form" id="booking-form" novalidate>
+              <div class="row">
+                <label class="field">Jméno
+                  <input name="name" type="text" autocomplete="name" required>
+                </label>
+                <label class="field">E-mail
+                  <input name="email" type="email" autocomplete="email" required>
+                </label>
+              </div>
+              <div class="row">
+                <label class="field">Telefon
+                  <input name="phone" type="tel" autocomplete="tel">
+                </label>
+                <label class="field">Počet hostů
+                  <select name="guests" required>
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </label>
+              </div>
+              <div class="row">
+                <label class="field">Příjezd
+                  <input name="checkIn" type="date" required>
+                </label>
+                <label class="field">Odjezd
+                  <input name="checkOut" type="date" required>
+                </label>
+              </div>
+              <label class="field">Pokoj
+                <select name="room" required>
+                  <option value="lipovy">Lipový pokoj</option>
+                  <option value="sadovy">Sadový apartmán</option>
+                  <option value="podkrovi">Podkroví</option>
+                </select>
+              </label>
+              <label class="field">Poznámka
+                <textarea name="note" rows="3" placeholder="Čas příjezdu, dětská postýlka…"></textarea>
+              </label>
+              <button class="btn btn--primary" type="submit">Odeslat rezervaci</button>
+              <p class="form-note">Demo ukládá data jen ve vašem prohlížeči (localStorage). Heslo do adminu: <strong>penzion</strong></p>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -125,5 +234,7 @@
       <a href="https://webovkyjinak.cz">webovkyjinak.cz</a>
     </div>
   </footer>
+
+  <script src="booking.js"></script>
 </body>
 </html>

@@ -20,8 +20,9 @@ Pravidlo: **jeden aktivní segment** na kampaň. Až když máš data (odpovědi
 
 **Hlavní CTA na webu**
 
-- „Ověřit volné termíny“ / „Napsat“ / telefon
-- Volitelně: propojení s rezervačním systémem (druhá fáze)
+- „Rezervovat“ / přímý rezervační formulář
+- Administrace rezervací (demo v `templates/penzion/admin/`)
+- Volitelně: e-mail notifikace / platební brána v produkci
 
 **Outreach úhel**
 

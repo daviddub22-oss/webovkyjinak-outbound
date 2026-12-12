@@ -12,6 +12,7 @@ cd ~/Projects/webovkyjinak-outbound
 # Náhled šablon (statické HTML)
 python3 -m http.server 8780
 # penzion → http://127.0.0.1:8780/templates/penzion/
+# admin rezervací → http://127.0.0.1:8780/templates/penzion/admin/  (heslo: penzion)
 # kadeřnictví → http://127.0.0.1:8780/templates/kadernictvi/
 
 # Validace leadu z JSON
