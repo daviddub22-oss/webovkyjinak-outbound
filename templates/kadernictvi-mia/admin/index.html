@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administrace · Studio MIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <p class="demo-banner">Demo administrace · heslo: <strong>mia</strong> · změny jen v tomto prohlížeči</p>
+
+  <div id="login-view" class="login-wrap">
+    <form class="login-card" id="login-form" action="javascript:void(0)">
+      <div class="login-card__brand">
+        <img src="../assets/logo-mia-web.png?v=3" width="160" height="63" alt="Kadeřnictví MIA">
+        <div>
+          <p class="eyebrow">Kadeřnictví MIA</p>
+          <h1>Administrace</h1>
+        </div>
+      </div>
+      <p>Informace na web, ceník a tým — jednoduše, bez zbytečných obrazovek.</p>
+      <label class="field">Heslo
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn--solid" type="submit">Přihlásit</button>
+      <p class="hint" id="login-error" hidden>Nesprávné heslo.</p>
+      <p class="hint"><a href="../">← zpět na web</a></p>
+    </form>
+  </div>
+
+  <div id="app-view" class="app" hidden>
+    <aside class="shell-nav">
+      <div class="shell-brand">
+        <img src="../assets/logo-mia-web.png?v=3" width="130" height="51" alt="Kadeřnictví MIA">
+        <div>
+          <strong>Kadeřnictví MIA</strong>
+          <span>salon · Lysá nad Labem</span>
+        </div>
+      </div>
+      <nav class="shell-links" aria-label="Administrace">
+        <button type="button" class="shell-link is-active" data-tab="notices">Informace</button>
+        <button type="button" class="shell-link" data-tab="prices">Ceník</button>
+        <button type="button" class="shell-link" data-tab="team">Tým</button>
+      </nav>
+      <div class="shell-foot">
+        <a class="btn btn--ghost btn--sm" href="../">Web</a>
+        <button class="btn btn--ghost btn--sm" id="logout-btn" type="button">Odhlásit</button>
+      </div>
+    </aside>
+
+    <main class="shell-main">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow" id="page-eyebrow">Salon</p>
+          <h1 id="page-title">Informace</h1>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--ghost btn--sm" id="reset-btn" type="button">Obnovit výchozí</button>
+          <button class="btn btn--solid btn--sm" id="save-btn" type="button">Uložit změny</button>
+        </div>
+      </header>
+      <p class="status" id="save-status" role="status" aria-live="polite" hidden></p>
+
+      <section id="tab-notices" class="tab-panel">
+        <div class="toolbar">
+          <p class="hint">Hlášky pod hero — svátky, dovolená, mimořádná otevírací doba.</p>
+          <button class="btn btn--ghost btn--sm" id="notice-add" type="button">+ Informace</button>
+        </div>
+        <div class="stack" id="notices-list"></div>
+      </section>
+
+      <section id="tab-prices" class="tab-panel" hidden>
+        <div class="toolbar">
+          <p class="hint">Ceny a popisy se propsají do ceníku i rezervace.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="edit-table">
+            <thead>
+              <tr>
+                <th>Služba</th>
+                <th>Min</th>
+                <th>Od (Kč)</th>
+                <th>Popis</th>
+              </tr>
+            </thead>
+            <tbody id="prices-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-team" class="tab-panel" hidden>
+        <div class="toolbar">
+          <p class="hint">Kdo se ukáže na webu a koho lze vybrat u rezervace.</p>
+          <button class="btn btn--ghost btn--sm" id="person-add" type="button">+ Člen týmu</button>
+        </div>
+        <div class="stack" id="team-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="person-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="person-modal-title">
+      <header class="modal__head">
+        <div>
+          <p class="eyebrow">Tým</p>
+          <h2 id="person-modal-title">Nový člen týmu</h2>
+        </div>
+        <button type="button" class="modal__close" data-close-modal aria-label="Zavřít">×</button>
+      </header>
+      <form class="modal__body" id="person-form">
+        <div class="photo-field">
+          <div class="photo-field__preview" id="person-photo-preview" aria-hidden="true">
+            <span id="person-photo-initials">?</span>
+          </div>
+          <div class="photo-field__actions">
+            <label class="field">Vlastní foto
+              <input id="person-photo-file" name="photoFile" type="file" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <p class="hint">JPG/PNG do cca 2 MB. Uloží se v prohlížeči pro demo.</p>
+            <button type="button" class="btn btn--ghost btn--sm" id="person-photo-clear" hidden>Odstranit foto</button>
+          </div>
+        </div>
+        <div class="card__grid card__grid--2">
+          <label class="field">Jméno
+            <input name="name" required placeholder="např. Petra Nováková">
+          </label>
+          <label class="field">Iniciály
+            <input name="initials" maxlength="2" placeholder="PN">
+          </label>
+          <label class="field">Poznámka v rezervaci
+            <input name="note" placeholder="např. barva a střih">
+          </label>
+          <label class="field">Role na kartě
+            <input name="role" placeholder="Kadeřnice · barva">
+          </label>
+          <label class="field">Text tlačítka
+            <input name="ctaLabel" value="Objednat →">
+          </label>
+          <label class="field">CTA
+            <select name="cta">
+              <option value="book">Rezervace</option>
+              <option value="tel">Telefon</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">Bio
+          <textarea name="bio" rows="3" placeholder="Krátký popis pro web…"></textarea>
+        </label>
+        <div class="card__grid card__grid--2">
+          <label class="field field--check"><input type="checkbox" name="onTeam" checked> Na webu v týmu</label>
+          <label class="field field--check"><input type="checkbox" name="bookable" checked> Volitelný v rezervaci</label>
+        </div>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" data-close-modal>Zrušit</button>
+          <button type="submit" class="btn btn--solid">Přidat člena</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../salon.js?v=3"></script>
+  <script src="../../penzion/forms.js"></script>
+  <script src="admin.js?v=5"></script>
+</body>
+</html>
