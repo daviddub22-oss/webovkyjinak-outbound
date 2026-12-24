@@ -1,0 +1,24 @@
+name: agent-config-guard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout reviewed revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Reject agent hooks and unpinned actions
+        run: python3 scripts/check-agent-config.py .
+      - name: Prove the guard rejects planted fixtures
+        run: sh scripts/test-agent-config-guard.sh

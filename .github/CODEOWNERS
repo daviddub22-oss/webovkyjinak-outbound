@@ -1,0 +1,8 @@
+# Agent and workflow config is executable. Review changes to these paths.
+/.claude/ @daviddub22-oss
+/.gemini/ @daviddub22-oss
+/.cursor/ @daviddub22-oss
+/.vscode/tasks.json @daviddub22-oss
+/.github/ @daviddub22-oss
+/scripts/check-agent-config.py @daviddub22-oss
+/scripts/test-agent-config-guard.sh @daviddub22-oss
